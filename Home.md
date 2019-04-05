@@ -13,7 +13,7 @@ SET solution=XmlTransform
 SET prg="%ProgramFiles%\TortoiseSVN\bin\svn.exe"
 IF NOT EXIST %prg% SET prg="%ProgramFiles(x86)%\TortoiseSVN\bin\svn.exe"
 IF NOT EXIST %prg% SET prg="%ProgramW6432%\TortoiseSVN\bin\svn.exe"
-:: Checkout code.
+:: Checkout Solution.
 %prg% checkout https://github.com/%company%/%solution%.git/trunk ".\%solution%"
 :: Checkout WIKI pages.
 %prg% checkout https://github.com/%company%/%solution%.wiki.git/trunk "%solution%.wiki"
