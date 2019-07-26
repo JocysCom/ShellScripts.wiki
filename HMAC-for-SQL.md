@@ -115,7 +115,7 @@ BEGIN
 	-- Limit hash and salt size to 16 bytes. This will produce base64 which will fit into a varchar(44) field.
 	DECLARE @size int = 16
 	DECLARE @algorithm sysname = 'SHA2_256'
-	-- Use ASCII encoding.
+	-- Convert string to bytes.
 	DECLARE @password_data varbinary(max) = CAST(@password  AS varbinary(max))
 	DECLARE @password_salt varbinary(max) = CAST('' as varbinary(max))
 	WHILE LEN(@password_salt) < @size
