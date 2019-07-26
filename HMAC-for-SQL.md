@@ -20,7 +20,7 @@ PRINT '@isValid:  ' + CAST(@isValid as varchar(1))
 Prints Results:
 ```txt
 @password: Password
-@base64:   PWuI+pImYkmS9k1ZmQ5ECBvGGYNrXMxBn6NwBNoN/Xo=
+@base64:   QJYy7JRIwEmyicMYUi3DhqD8yPfmBwzDI+2dk6VYcYw=
 @isValid:  1
 ```
 <hr />
