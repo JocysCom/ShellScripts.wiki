@@ -6,7 +6,8 @@
 
 Example:
 ```TSQL
-DECLARE @password varchar(max) = 'Password'
+-- Use Unicode, because ASCII doesn't work worldwide.
+DECLARE @password nvarchar(max) = N'Password'
 -- Get base64 string which contains random salt and password hash inside.
 DECLARE @base64 varchar(max) = dbo.Security_HashPassword(@password)
 -- Validate password against base64 string.
@@ -25,7 +26,7 @@ Prints Results:
 <hr />
 
 ```TSQL
-CREATE FUNCTION [dbo].[Security_HMAC] (
+ALTER FUNCTION [dbo].[Security_HMAC] (
        @algorithm sysname,
        @key varbinary(max),
        @message varbinary(max)
@@ -36,13 +37,9 @@ BEGIN
 	-- Author: Evaldas Jocys, https://www.jocys.com
 	-- Created: 2019-07-25
 	/* Example:
-	-- Convert from Unicode to bytes.
-	DECLARE @key  varbinary(max) = CAST(CAST(N'Password' AS nvarchar(max)) AS varbinary(max))
-	DECLARE @message varbinary(max) = CAST(CAST(N'Message'  AS nvarchar(max)) AS varbinary(max))
-	SELECT @key, @message
-	-- Convert from ASCII to bytes.
-	SET @key  = CAST('Password' AS varbinary(max))
-	SET @message = CAST('Message'  AS varbinary(max))
+	-- Use Unicode, because ASCII doesn't work worldwide.
+	DECLARE @key  varbinary(max) = CAST(N'Password' AS varbinary(max))
+	DECLARE @message varbinary(max) = CAST(N'Message' AS varbinary(max))
 	SELECT @key, @message
 	-- Return hash.
 	SELECT dbo.Security_HMAC('SHA2_256', @key, @message)
@@ -102,8 +99,8 @@ GO
 <hr />
 
 ```TSQL
-CREATE FUNCTION [dbo].[Security_HashPassword] (
-	@password varchar(max)
+ALTER FUNCTION [dbo].[Security_HashPassword] (
+	@password nvarchar(max)
 )
 RETURNS varchar(max)
 AS
@@ -111,8 +108,9 @@ BEGIN
 	-- Author: Evaldas Jocys, https://www.jocys.com
 	-- Created: 2019-07-25
 	/* Example:
-	DECLARE @base64 varchar(max) = dbo.Security_HashPassword('Password')
-	SELECT dbo.Security_IsValidPassword('Password', @base64) as [valid], @base64 as [base]
+	-- Use Unicode, because ASCII doesn't work worldwide.
+	DECLARE @base64 nvarchar(max) = dbo.Security_HashPassword(N'Password')
+	SELECT dbo.Security_IsValidPassword(N'Password', @base64) as [valid], @base64 as [base]
 	*/
 	-- Limit hash and salt size to 16 bytes. This will produce base64 which will fit into a varchar(44) field.
 	DECLARE @size int = 16
@@ -135,8 +133,8 @@ END
 <hr />
 
 ```TSQL
-CREATE FUNCTION [dbo].[Security_IsValidPassword] (
-	@password varchar(max),
+ALTER FUNCTION [dbo].[Security_IsValidPassword] (
+	@password nvarchar(max),
 	@base64 varchar(max)
 )
 RETURNS bit
@@ -145,14 +143,15 @@ BEGIN
 	-- Author: Evaldas Jocys, https://www.jocys.com
 	-- Created: 2019-07-25
 	/* Example:
-	DECLARE @base64 varchar(max) = dbo.Security_HashPassword('Password')
-	SELECT dbo.Security_IsValidPassword('Password', @base64) as [valid], @base64 as [base]
+	-- Use Unicode, because ASCII doesn't work worldwide.
+	DECLARE @base64 nvarchar(max) = dbo.Security_HashPassword(N'Password')
+	SELECT dbo.Security_IsValidPassword(N'Password', @base64) as [valid], @base64 as [base]
 	*/
 	-- Limit hash and salt size to 16 bytes. This will produce base64 which will fit into a varchar(44) field.
 	DECLARE @size int = 16
 	DECLARE @algorithm sysname = 'SHA2_256'
 	-- Salt and Hash size.
-	DECLARE @password_data varbinary(max) = CAST(@password  AS varbinary(max))
+	DECLARE @password_data varbinary(max) = CAST(@password AS varbinary(max))
 	DECLARE @salt_hash_bin varbinary(max) = CAST(N'' as xml).value('xs:base64Binary(sql:variable("@base64"))', 'varbinary(max)');
 	DECLARE @salt varbinary(max) = SUBSTRING(@salt_hash_bin, 1, @size)
 	DECLARE @hash varbinary(max) = SUBSTRING(@salt_hash_bin, 1+ @size, @size + @size)
