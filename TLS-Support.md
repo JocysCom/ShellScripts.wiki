@@ -7,9 +7,9 @@ You can drop **Test_Domain_TLS_Support.bat** and **Test_Domain_TLS_Support.cs** 
 **Test_Domain_TLS_Support.cs** C# script will:
 
 1. Gather computer names from domain controller.
-2. Ask if want to collect data for Servers, Clients or all computers.
-3. Identify all domain computers which are online i.e. respond to ping, NetBIOS or other requests.
-3. Collect information about security protocols from registry on these servers.
+2. Ask if you want to collect data for Servers, Clients or all computers.
+3. Identify all computers which are online i.e. computer answers to ping, NetBIOS or other requests.
+3. Collect information about security protocols from registry on these computers.
 4. Create **TLS_domain_servers.xml** file, which can be opened with Microsoft Excel:
 
 ![https://raw.githubusercontent.com/wiki/JocysCom/XmlTransform/Images/TlsSupportResults.png](https://raw.githubusercontent.com/wiki/JocysCom/XmlTransform/Images/TlsSupportResults.png) 
