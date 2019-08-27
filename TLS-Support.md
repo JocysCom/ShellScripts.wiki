@@ -4,7 +4,7 @@ https://github.com/JocysCom/ShellScripts/tree/master/Tester/Scripts/Test_Domain_
 
 You can drop **Test_Domain_TLS_Support.bat** and **Test_Domain_TLS_Support.cs** script files into any domain computer and run as Domain Administrator.
 
-If you start **Test_Domain_TLS_Support.bat** then it will execute **Test_Domain_TLS_Support.cs** C# script, which will:
+**Test_Domain_TLS_Support.cs** C# script will:
 
 1. Gather computer names from domain controller.
 2. Ask if want to collect data for Servers, Clients or all computers.
