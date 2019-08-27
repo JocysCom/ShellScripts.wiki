@@ -12,4 +12,6 @@ You can drop **Test_Domain_TLS_Support.bat** and **Test_Domain_TLS_Support.cs** 
 3. Collect information about security protocols from registry on these computers.
 4. Create **TLS_domain_servers.xml** file, which can be opened with Microsoft Excel:
 
+   Protocol status: [+] Enabled, [-] Disabled, [ ] Other State
+
 ![https://raw.githubusercontent.com/wiki/JocysCom/XmlTransform/Images/TlsSupportResults.png](https://raw.githubusercontent.com/wiki/JocysCom/XmlTransform/Images/TlsSupportResults.png) 
